@@ -1,0 +1,3 @@
+v 3
+d ghub: work with GitHub from Stata, without installing Git (Fahad Mirza)
+p ghub

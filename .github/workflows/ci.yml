@@ -1,0 +1,49 @@
+# Runs on every push. It builds ghub from source, runs the self-test on three systems and three
+# Java versions, and runs the checks in tools/checks.py. Nothing needs to be downloaded from here.
+name: build and test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        java: ['11', '17', '21']
+    runs-on: ${{ matrix.os }}
+    steps:
+      # each step is pinned to an exact commit, so a changed tag cannot swap in other code
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09        # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@f2beeb24e141e01a676f977032f5a29d81c9e27e      # v5.1.0
+        with:
+          distribution: zulu
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1    # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Keep the delivered fingerprints
+        shell: bash
+        run: cp SHA256SUMS.txt delivered.txt
+      - name: Build and self-test
+        shell: bash
+        run: sh java/build.sh
+      - name: Checks (versions, syntax coverage, ASCII, Stata 17, secrets)
+        shell: bash
+        run: python3 tools/checks.py
+      - name: Compare fingerprints with the delivered files
+        # Only the Java 21 build on Linux is expected to give the same bytes as the delivered jars
+        # (they were built with JDK 21 on Linux). A difference here is reported, not hidden.
+        if: matrix.java == '21' && matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          if diff <(sort delivered.txt) <(sort SHA256SUMS.txt); then
+            echo "Same fingerprints as the delivered files."
+          else
+            echo "::warning::The rebuilt files differ from the delivered ones (see the lines above)."
+            exit 1
+          fi

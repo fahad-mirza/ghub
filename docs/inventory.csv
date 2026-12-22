@@ -1,0 +1,10 @@
+command,option,stage,what it does
+ghub,,0,dispatcher: sends each subcommand to its own program
+version,,0,installed version and fingerprint check
+doctor,,0,installation and connection check
+doctor,verbose,0,also show each request
+set,,0,show the session settings
+set server,,0,point ghub at the practice server on this computer
+set server,clear,0,talk to GitHub again
+ghub_mock,,0,start or stop the practice server
+ghub_mock,port,0,port the practice server listens on

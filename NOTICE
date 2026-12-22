@@ -1,0 +1,11 @@
+ghub
+Copyright (c) 2026 Fahad Mirza
+Licensed under the MIT License (see LICENSE).
+
+ghub 0.1.2 includes no code or library from anyone else.
+
+Later versions will include Eclipse JGit (Eclipse Distribution License 1.0, BSD-3-Clause) for the
+Git commands. Its licence text will be added here when it is included.
+
+Several Java classes were started from ctoapi (https://github.com/fahad-mirza/ctoapi), by the same
+author, under the same licence.

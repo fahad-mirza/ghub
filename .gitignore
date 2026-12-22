@@ -1,0 +1,19 @@
+# build output (the released jars are in ado/)
+java/build/
+java/dist/
+java/build_local/
+build_local_out/
+*.class
+
+# never commit a sign-in
+*token*.txt
+*cred*.txt
+*.pem
+
+# Stata and system leftovers
+ghub_test_*/
+*.log
+*.smcl
+*.dta
+.DS_Store
+Thumbs.db
